@@ -1,0 +1,38 @@
+{
+  "app": {
+    "title": "THEATER OF SHADOWS",
+    "subtitle": "Puppeteer · Cookie Run",
+    "quote": "Tis I, your humble jester, here to brighten up your mood!",
+    "welcome_top": "THE CURTAIN IS RAISED",
+    "welcome_bottom": "THE SHOW BEGINS",
+    "welcome_sub": "The greatest performances begin in shadow...",
+    "endPerformance": "END THE PERFORMANCE",
+    "send": "Send",
+    "placeholder": "Address the Puppeteer...",
+    "keyboardHint": "Enter — send · Shift+Enter — new line",
+    "thinking": "typing...",
+    "language": {
+      "ru": "RU",
+      "en": "EN"
+    }
+  },
+  "ui": {
+    "change_language": "Change language"
+  },
+  "emotions": {
+    "joy": "Delighted",
+    "smug": "Smirking",
+    "madness": "Enraged", 
+    "boredom": "Bored"
+  },
+  "errors": {
+    "connection": "Server connection error",
+    "loading": "History loading error",
+    "undefined": "Undefined error"
+  },
+  "chat": {
+    "user": "User",
+    "assistant": "Puppeteer",
+    "emptyMessage": "…"
+  }
+}

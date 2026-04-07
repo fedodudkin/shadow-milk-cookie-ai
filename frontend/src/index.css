@@ -1,0 +1,541 @@
+/* ============================================================
+   Shadow Milk Cookie — index.css
+   Tailwind CSS v4 синтаксис: всё через @theme, никакого config-файла
+   ============================================================ */
+
+/* ── Театральные шрифты ──────────────────────────────────── */
+/* 
+Браузеры требуют, чтобы операторы @import появлялись перед любыми другими правилами. 
+Поэтому импорт URL должен быть выше импорта, например, «tailwindcss», который встроен в скомпилированный CSS.  
+*/
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Philosopher:ital,wght@0,400;0,700;1,400&display=swap');
+
+
+@import "tailwindcss";
+
+
+/* ============================================================
+   @theme — вся кастомная дизайн-система проекта
+   В v4 это единственное место для токенов.
+   ============================================================ */
+@theme {
+  /* ── Цветовая палитра «Театр Теней» ─────────────────────── */
+
+  /* Фоны */
+  --color-shadow-bg:        #0a0812; /* Основной фон — почти чёрный с фиолетовым */
+  --color-shadow-surface:   #110d1e; /* Поверхность карточек/панелей              */
+  --color-shadow-user:      #1e1435; /* Фон пузыря пользователя                   */
+  --color-shadow-assistant: #17102a; /* Фон пузыря ассистента                     */
+
+  /* Границы */
+  --color-shadow-border:    #2a1f3d; /* Стандартная граница                       */
+
+  /* Акценты */
+  --color-shadow-accent:    #7c3aed; /* Фиолетовый — кнопки, фокус          */
+  --color-shadow-gold:      #c9a227; /* Золотой — заголовки, театральный занавес  */
+
+  /* Текст */
+  --color-shadow-text:      #e2e8f0; /* Основной текст — «старая бумага», высокий контраст */
+  --color-shadow-muted:     #7a6a9a; /* Приглушённый текст (чуть светлее для читаемости)   */
+
+  /* ── Шрифты ─────────────────────────────────────────────── */
+  --font-display: "Cinzel Decorative", serif;   /* Заголовки персонажа  */
+  --font-body:    "Cormorant Garamond", serif;   /* Текст диалога        */
+  --font-ui:      "Philosopher", sans-serif;     /* Кнопки, подписи, UI  */
+
+  /* ── Тени ───────────────────────────────────────────────── */
+  --shadow-puppet: 0 0 30px rgba(124, 58, 237, 0.15),
+                   0 0 60px rgba(124, 58, 237, 0.05);
+  --shadow-gold:   0 0 20px rgba(201, 162, 39, 0.2);
+
+  /* ── Анимации ───────────────────────────────────────────── */
+  --animate-float:       float 6s ease-in-out infinite;
+  --animate-flicker:     flicker 3s ease-in-out infinite;
+  --animate-vignette:    none; /* виньетка статична, анимация не нужна */
+
+  /* ── Keyframes ──────────────────────────────────── */
+
+  /* Плавное покачивание спрайта вверх-вниз */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px);   }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* Мерцание — для золотых декоративных элементов */
+  @keyframes flicker {
+    0%, 100% { opacity: 1;    }
+    45%       { opacity: 0.7;  }
+    50%       { opacity: 0.85; }
+    55%       { opacity: 0.65; }
+  }
+
+  /* Пульсация свечения акцента */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 8px  rgba(124, 58, 237, 0.3); }
+    50%       { box-shadow: 0 0 20px rgba(124, 58, 237, 0.6); }
+  }
+
+}
+
+/* ============================================================
+   Базовые стили
+   ============================================================ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Фоновый цвет на случай медленной загрузки */
+    background-color: var(--color-shadow-bg);
+  }
+
+  body {
+    background-color: var(--color-shadow-bg);
+    color: var(--color-shadow-text);
+    font-family: var(--font-body);
+    min-height: 100dvh;
+
+    /* Радиальный градиент: осветлённый центр → почти чёрный по краям.
+       Центральная зона чуть светлее (#2d1d4e → #1a1030) для читаемости при дневном свете */
+    background-image: radial-gradient(
+      ellipse 90% 70% at 50% 45%,
+      #2d1d4e 0%,
+      #1a1030 30%,
+      #0f0a1e 60%,
+      #060410 100%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Виньетка — псевдоэлемент поверх всего, pointer-events: none */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    background: radial-gradient(
+      ellipse 100% 100% at 50% 50%,
+      transparent 50%,
+      rgba(4, 2, 10, 0.40) 100%
+    );
+  }
+
+
+
+  /* ── Кастомный скроллбар — тонкий, фиолетовый ─────────── */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-shadow-border);
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-shadow-accent);
+  }
+
+  /* Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-shadow-border) transparent;
+  }
+
+  /* ── Выделение текста — в фиолетовых тонах ────────────── */
+  ::selection {
+    background: rgba(124, 58, 237, 0.35);
+    color: var(--color-shadow-text);
+  }
+}
+
+/* ============================================================
+   Компоненты — переиспользуемые блоки
+   ============================================================ */
+@layer components {
+
+  /* ── Театральная карточка (левая колонка со спрайтом, правая с чатом) ── */
+  .card-theatre {
+    background-color: var(--color-shadow-surface);
+    border: 1px solid var(--color-shadow-border);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-puppet);
+    /* Glassmorphism: лёгкая прозрачность + размытие фона */
+    backdrop-filter: blur(12px);
+    background-image: linear-gradient(
+      135deg,
+      rgba(124, 58, 237, 0.04) 0%,
+      transparent 60%
+    );
+  }
+
+  /* ── Пузырь сообщения пользователя ──────────────────────── */
+  .bubble-user {
+    background: rgba(30, 20, 53, 0.5);
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    border-radius: 1.25rem 1.25rem 0.25rem 1.25rem;
+    padding: 1rem;
+    backdrop-filter: blur(10px);
+    background-image: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 100%
+    );
+    position: relative;
+  }
+
+  /* Хвостик пользователя справа - CSS треугольник с drop-shadow */
+  .bubble-user::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: -10px;
+    width: 0;
+    height: 0;
+    border-left: 10px solid rgba(30, 20, 53, 0.5);
+    border-top: 10px solid transparent;
+    border-bottom: 0px solid transparent;
+    filter: drop-shadow(0 0 1px rgba(124, 58, 237, 0.25));
+    z-index: -1;
+  }
+
+  /* ── Пузырь сообщения ассистента ────────────────────────── */
+  .bubble-assistant {
+    background: rgba(10, 6, 18, 0.75);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 1.25rem 1.25rem 1.25rem 0.25rem;
+    padding: 1rem;
+    backdrop-filter: blur(14px);
+    background-image: linear-gradient(
+      135deg,
+      rgba(124, 58, 237, 0.07) 0%,
+      transparent 70%
+    );
+    box-shadow: inset 0 0 24px rgba(124, 58, 237, 0.06),
+                0 4px 16px rgba(0, 0, 0, 0.4);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+
+  /* Хвостик ассистента слева - CSS треугольник с drop-shadow */
+  .bubble-assistant::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: -10px;
+    width: 0;
+    height: 0;
+    border-right: 10px solid rgba(10, 6, 18, 0.75);
+    border-top: 10px solid transparent;
+    border-bottom: 0px solid transparent;
+    filter: drop-shadow(0 0 1px rgba(168, 85, 247, 0.2));
+    z-index: -1;
+  }
+
+  /* Цветные рамки для эмоций */
+  .bubble-assistant[data-emotion="smug"] {
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 
+      inset 0 0 24px rgba(168, 85, 247, 0.1),
+      0 0 16px rgba(168, 85, 247, 0.2),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .bubble-assistant[data-emotion="smug"]::after {
+    border-right-color: rgba(168, 85, 247, 0.5);
+    filter: drop-shadow(0 0 1px rgba(168, 85, 247, 0.5));
+  }
+
+  .bubble-assistant[data-emotion="joy"] {
+    border-color: rgba(250, 204, 21, 0.5);
+    box-shadow: 
+      inset 0 0 24px rgba(250, 204, 21, 0.08),
+      0 0 16px rgba(250, 204, 21, 0.15),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .bubble-assistant[data-emotion="joy"]::after {
+    border-right-color: rgba(250, 204, 21, 0.5);
+    filter: drop-shadow(0 0 1px rgba(250, 204, 21, 0.5));
+  }
+
+  .bubble-assistant[data-emotion="madness"] {
+    border-color: rgba(239, 68, 68, 0.6);
+    box-shadow: 
+      inset 0 0 24px rgba(239, 68, 68, 0.12),
+      0 0 20px rgba(239, 68, 68, 0.25),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .bubble-assistant[data-emotion="madness"]::after {
+    border-right-color: rgba(239, 68, 68, 0.6);
+    filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.6));
+  }
+
+  .bubble-assistant[data-emotion="boredom"] {
+    border-color: rgba(148, 163, 184, 0.4);
+    box-shadow: 
+      inset 0 0 24px rgba(148, 163, 184, 0.06),
+      0 0 12px rgba(148, 163, 184, 0.1),
+      0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+
+  .bubble-assistant[data-emotion="boredom"]::after {
+    border-right-color: rgba(148, 163, 184, 0.4);
+    filter: drop-shadow(0 0 1px rgba(148, 163, 184, 0.4));
+  }
+
+  
+
+  /* ── Кнопка «Отправить» ─────────────────────────────────────── */
+  .btn-theatre {
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background-color: rgba(124, 58, 237, 0.2);
+    color: var(--color-shadow-accent);
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .btn-theatre:hover:not(:disabled) {
+    background-color: rgba(124, 58, 237, 0.3);
+    border-color: rgba(124, 58, 237, 0.7);
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.25);
+  }
+
+  .btn-theatre:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* ── Кнопка «Завершить представление» (ghost) ──────────────────── */
+  .btn-ghost-theatre {
+    font-family: var(--font-ui);
+    color: var(--color-shadow-muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost-theatre:hover {
+    color: var(--color-shadow-gold);
+  }
+
+  /* ── Бейдж эмоции над текстом ассистента ────────────────── */
+  .emotion-badge {
+    font-family: var(--font-ui);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.25rem;
+    backdrop-filter: blur(8px);
+    border: 1px solid;
+    transition: all 0.3s ease;
+  }
+
+  /* Цвет бейджа зависит от эмоции — применяется через data-emotion */
+  .emotion-badge[data-emotion="smug"] {
+    color: #e9d5ff;
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.3);
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  }
+  .emotion-badge[data-emotion="joy"] {
+    color: #fef3c7;
+    background: rgba(250, 204, 21, 0.12);
+    border-color: rgba(250, 204, 21, 0.25);
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.5);
+  }
+  .emotion-badge[data-emotion="madness"] {
+    color: #fecaca;
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.35);
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
+  }
+  .emotion-badge[data-emotion="boredom"] {
+    color: #e2e8f0;
+    background: rgba(148, 163, 184, 0.1);
+    border-color: rgba(148, 163, 184, 0.2);
+    text-shadow: 0 0 6px rgba(148, 163, 184, 0.35);
+  }
+
+  /* Текст в скобках — действия персонажа */
+  .action-text {
+    font-style: italic;
+    opacity: 0.8;
+    color: rgba(196, 181, 253, 0.9);
+    font-weight: 400;
+  }
+
+  /* ── Уведомление об ошибке (toast) ──────────────────────── */
+  .toast-error {
+    background-color: rgba(14, 4, 4, 0.85);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.75rem;
+    backdrop-filter: blur(16px);
+  }
+
+  /* ── Подпись эмоции под спрайтом ────────────────────────── */
+  .emotion-label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-shadow-muted);
+  }
+
+  /* ── Поле ввода текста ─────────────────────────────────── */
+  .input-theatre {
+    font-family: var(--font-body);
+    font-size: 1rem; /* 16px для предотвращения зума на iOS */
+    line-height: 1.5;
+    background-color: rgba(17, 13, 30, 0.6);
+    border: 1px solid var(--color-shadow-border);
+    border-radius: 0.75rem;
+    color: var(--color-shadow-text);
+    padding: 0.75rem 1rem;
+    transition: border-color 0.2s, background-color 0.2s;
+    resize: none;
+  }
+
+  .input-theatre::placeholder {
+    color: var(--color-shadow-muted);
+    opacity: 0.6;
+  }
+
+  .input-theatre:focus {
+    outline: none;
+    border-color: var(--color-shadow-accent);
+    background-color: rgba(17, 13, 30, 0.8);
+    box-shadow: 0 0 16px rgba(124, 58, 237, 0.2);
+  }
+
+  .input-theatre:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+/* ============================================================
+   Утилиты — однострочные хелперы, которых нет в Tailwind
+   ============================================================ */
+@layer utilities {
+
+  /* Шрифтовые семейства (используются в JSX как font-display, font-body, font-ui) */
+  .font-display { font-family: var(--font-display); }
+  .font-body    { font-family: var(--font-body);    }
+  .font-ui      { font-family: var(--font-ui);      }
+
+  /* Цвета текста — кастомная палитра */
+  .text-shadow-text    { color: var(--color-shadow-text);    }
+  .text-shadow-muted   { color: var(--color-shadow-muted);   }
+  .text-shadow-gold    { color: var(--color-shadow-gold);    }
+  .text-shadow-accent  { color: var(--color-shadow-accent);  }
+
+  /* Цвета фонов */
+  .bg-shadow-bg        { background-color: var(--color-shadow-bg);        }
+  .bg-shadow-surface   { background-color: var(--color-shadow-surface);   }
+  .bg-shadow-user      { background-color: var(--color-shadow-user);      }
+  .bg-shadow-assistant { background-color: var(--color-shadow-assistant); }
+
+  /* Цвета границ */
+  .border-shadow-border  { border-color: var(--color-shadow-border);           }
+  .border-shadow-accent  { border-color: var(--color-shadow-accent);           }
+
+  /* Opacity-варианты границ (используются как border-shadow-accent/20 в JSX) */
+  .border-shadow-accent\/20 { border-color: rgba(124, 58, 237, 0.20); }
+  .border-shadow-accent\/40 { border-color: rgba(124, 58, 237, 0.40); }
+  .border-shadow-accent\/60 { border-color: rgba(124, 58, 237, 0.60); }
+  .border-shadow-accent\/70 { border-color: rgba(124, 58, 237, 0.70); }
+
+  /* Opacity-вариант фона кнопки */
+  .bg-shadow-accent\/20 { background-color: rgba(124, 58, 237, 0.20); }
+  .bg-shadow-accent\/30 { background-color: rgba(124, 58, 237, 0.30); }
+
+  /* Opacity-вариант для ThinkingDots */
+  .bg-shadow-accent\/60 { background-color: rgba(124, 58, 237, 0.60); }
+
+  /* Opacity-вариант текста (placeholder) */
+  .text-shadow-muted\/40 { color: rgba(107, 90, 138, 0.40); }
+  .text-shadow-muted\/50 { color: rgba(107, 90, 138, 0.50); }
+
+  /* Кастомные тени */
+  .shadow-puppet { box-shadow: var(--shadow-puppet); }
+  .shadow-gold   { box-shadow: var(--shadow-gold);   }
+
+  /* Анимации (объявлены в @theme выше) */
+  .animate-float        { animation: var(--animate-float);        }
+  .animate-flicker      { animation: var(--animate-flicker);      }
+  .animate-pulse-glow   { animation: pulse-glow 2.5s ease-in-out infinite; }
+
+  /* Тонкий скроллбар (используется как scrollbar-thin в JSX) */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-shadow-border) transparent;
+  }
+
+  /* Свечение текста — театральная программка */
+  .text-shadow-glow {
+    text-shadow:
+      0 0 8px  rgba(201, 162, 39, 0.6),
+      0 0 20px rgba(201, 162, 39, 0.3);
+  }
+
+  /* Мягкое фиолетовое свечение текста */
+  .text-accent-glow {
+    text-shadow:
+      0 0 8px  rgba(124, 58, 237, 0.7),
+      0 0 20px rgba(124, 58, 237, 0.4);
+  }
+
+  /* Текст сообщений — увеличенный размер, межстрочный интервал, тень для "отрыва" от фона */
+  .message-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #f1f5f9;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Текст сообщений ассистента - повышенная контрастность со светло-лавандовым свечением */
+  .bubble-assistant .message-text {
+    color: #e8e5ff;
+    text-shadow: 
+      0 0 12px rgba(196, 181, 253, 0.4),
+      0 2px 4px rgba(0, 0, 0, 0.9),
+      0 1px 2px rgba(124, 58, 237, 0.3);
+  }
+
+  /* Glassmorphism-поверхность */
+  .glass {
+    backdrop-filter: blur(12px);
+    background-color: rgba(17, 13, 30, 0.7);
+    border: 1px solid var(--color-shadow-border);
+  }
+}
