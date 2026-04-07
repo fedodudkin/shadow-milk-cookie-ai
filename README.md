@@ -1,3 +1,52 @@
+<p align="center">
+  <!-- Первый ряд: крупные бейджи (стиль for-the-badge) -->
+  <img
+    src="https://img.shields.io/badge/React-v18.61-61DAFB?logo=react&style=for-the-badge"
+    alt="React v18.61"
+    height="40"
+  >
+  <img
+    src="https://img.shields.io/badge/FastAPI-v0.100-109989?logo=fastapi&style=for-the-badge"
+    alt="FastAPI v0.100"
+    height="40"
+  >
+  <img
+    src="https://img.shields.io/badge/Tailwind_CSS-v4.0-38B2AC?logo=tailwind-css&style=for-the-badge"
+    alt="Tailwind CSS v4.0"
+    height="40"
+  >
+  <img
+    src="https://img.shields.io/badge/Docker-Container-2496ED?logo=docker&style=for-the-badge"
+    alt="Docker Container"
+    height="40"
+  >
+  <img
+    src="https://img.shields.io/badge/TypeScript-v5.0-007ACC?logo=typescript&style=for-the-badge"
+    alt="TypeScript v5.0"
+    height="40"
+  >
+</p>
+
+<p align="center">
+  <!-- Второй ряд: малые бейджи (стиль flat-square) -->
+  <img
+    src="https://img.shields.io/badge/LLM-Ollama_/_OpenAI-blueviolet?style=flat-square"
+    alt="LLM: Ollama / OpenAI"
+    height="26"
+  >
+  <img
+    src="https://img.shields.io/badge/Localization-RU_/_EN-gold?style=flat-square"
+    alt="Локализация: RU / EN"
+    height="26"
+  >
+  <img
+    src="https://img.shields.io/badge/License-MIT-green?style=flat-square"
+    alt="Лицензия: MIT"
+    height="26"
+  >
+</p>
+
+
 # 🎭 Shadow Milk Cookie: Interactive Theater
 
 <p align="center">
